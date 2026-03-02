@@ -23,11 +23,6 @@ export const api = {
     me: () => apiFetch<MeResponse>('/api/auth/me'),
     login: () => { window.location.href = '/api/auth/login'; },
     logout: () => apiFetch<void>('/api/auth/logout'),
-    setGeminiKey: (key: string) =>
-      apiFetch<{ ok: boolean }>('/api/auth/gemini-key', {
-        method: 'POST',
-        body: JSON.stringify({ key }),
-      }),
     deleteData: () =>
       apiFetch<{ ok: boolean }>('/api/auth/data', { method: 'DELETE' }),
   },

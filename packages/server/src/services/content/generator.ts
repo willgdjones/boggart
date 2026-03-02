@@ -15,7 +15,6 @@ type VisualConceptSpec = Omit<VisualConcept, 'generatedImage'>;
 export async function generateContent(
   profile: Profile,
   goal: string,
-  userGeminiKey?: string,
 ): Promise<GeneratedContent> {
   const client = createClient();
 
@@ -33,7 +32,7 @@ export async function generateContent(
   const visual: VisualConcept = { ...visualSpec, generatedImage: { status: 'unavailable' } };
 
   // Generate image if Google AI is available
-  const ai = getGoogleAI(userGeminiKey);
+  const ai = getGoogleAI();
   if (ai) {
     visual.generatedImage = await generateImage(ai, visual.imagePrompt);
   }
@@ -50,7 +49,7 @@ export async function generateContent(
   return content;
 }
 
-export async function generateBrandAds(profile: Profile, userGeminiKey?: string): Promise<GeneratedContent[]> {
+export async function generateBrandAds(profile: Profile): Promise<GeneratedContent[]> {
   const brands = [
     'Sell McDonald\'s Big Mac to this person',
     'Sell Coca-Cola to this person',
@@ -58,7 +57,7 @@ export async function generateBrandAds(profile: Profile, userGeminiKey?: string)
   ];
 
   const results = await Promise.all(
-    brands.map((goal) => generateContent(profile, goal, userGeminiKey)),
+    brands.map((goal) => generateContent(profile, goal)),
   );
 
   return results;

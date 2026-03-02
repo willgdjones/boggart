@@ -25,7 +25,7 @@ router.post('/', requireAuth, async (req, res) => {
       return;
     }
 
-    const content = await generateContent(profile, goal, req.session.geminiApiKey);
+    const content = await generateContent(profile, goal);
     store.addContent(req.session.userId!, content);
 
     const response: GenerateResponse = { content };
@@ -44,7 +44,7 @@ router.get('/brands', requireAuth, async (req, res) => {
       return;
     }
 
-    const brands = await generateBrandAds(profile, req.session.geminiApiKey);
+    const brands = await generateBrandAds(profile);
     for (const content of brands) {
       store.addContent(req.session.userId!, content);
     }

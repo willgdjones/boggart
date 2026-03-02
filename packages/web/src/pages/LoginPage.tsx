@@ -1,26 +1,10 @@
-import { useState } from 'react';
 import { GoogleSignIn } from '../components/GoogleSignIn';
-import { api } from '../api/client';
 
 interface Props {
   onLogin: () => void;
 }
 
 export function LoginPage({ onLogin }: Props) {
-  const [geminiKey, setGeminiKey] = useState('');
-
-  const handleSaveKey = async () => {
-    if (geminiKey.trim()) {
-      await api.auth.setGeminiKey(geminiKey.trim());
-    }
-  };
-
-  const handleLogin = async () => {
-    if (geminiKey.trim()) {
-      await api.auth.setGeminiKey(geminiKey.trim());
-    }
-    onLogin();
-  };
 
   return (
     <div className="view view-active">
@@ -57,29 +41,7 @@ export function LoginPage({ onLogin }: Props) {
           feels like it was made by someone who has known you your entire life.
         </p>
 
-        <div style={{ marginBottom: '1.5rem', width: '100%', maxWidth: '400px' }}>
-          <label style={{ display: 'block', color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem', marginBottom: '0.5rem', letterSpacing: '0.04em' }}>
-            Gemini API Key (optional — enables image generation)
-          </label>
-          <input
-            type="password"
-            value={geminiKey}
-            onChange={(e) => setGeminiKey(e.target.value)}
-            placeholder="AIzaSy..."
-            style={{
-              width: '100%',
-              padding: '0.6rem 0.8rem',
-              background: 'rgba(255,255,255,0.06)',
-              border: '1px solid rgba(255,255,255,0.12)',
-              borderRadius: '8px',
-              color: '#fff',
-              fontSize: '0.9rem',
-              outline: 'none',
-            }}
-          />
-        </div>
-
-        <GoogleSignIn onLogin={handleLogin} />
+        <GoogleSignIn onLogin={onLogin} />
 
         <div className="privacy-note">
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">

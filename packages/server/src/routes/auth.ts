@@ -48,18 +48,6 @@ router.get('/me', (req, res) => {
   res.json(response);
 });
 
-router.post('/gemini-key', (req, res) => {
-  const { key } = req.body as { key?: string };
-  if (key) {
-    req.session.geminiApiKey = key;
-  } else {
-    delete req.session.geminiApiKey;
-  }
-  req.session.save(() => {
-    res.json({ ok: true });
-  });
-});
-
 router.delete('/data', (req, res) => {
   if (req.session.userId) {
     store.deleteAllUserData(req.session.userId);

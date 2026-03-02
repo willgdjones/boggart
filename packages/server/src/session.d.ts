@@ -6,6 +6,5 @@ declare module 'express-session' {
     accessToken: string;
     refreshToken: string;
     user: AuthUser;
-    geminiApiKey?: string;
   }
 }
